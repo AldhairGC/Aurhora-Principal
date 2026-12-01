@@ -13,9 +13,11 @@
   - phone_click / email_click { action: "copy" }
   - form_progress    { form, step }
   - select_content   { content_type, content_id }                   uso de herramientas
+  - job_application  { vacante }                                   postulación de empleo enviada.
+    NO es un lead: no se mapea a ninguna conversión de Google Ads. Sin datos personales en sus parámetros.
 */
 
-export type EventName = "page_view" | "generate_lead" | "whatsapp_click" | "phone_click" | "email_click" | "form_progress" | "select_content";
+export type EventName = "page_view" | "generate_lead" | "whatsapp_click" | "phone_click" | "email_click" | "form_progress" | "select_content" | "job_application";
 export type EventParams = Record<string, string | number | boolean | undefined>;
 export type LoggedEvent = { event: EventName; params: EventParams; at: number };
 

@@ -4,6 +4,7 @@ import { articleById } from "@/content/articles";
 import { legalById } from "@/content/legal";
 import { extrasOf, faqOf } from "@/content/extras";
 import { PHOTO_GROUPS } from "@/content/photos";
+import { vacanteByView, vacantesActivas, type Vacante } from "@/content/vacantes";
 import type { Seo } from "@/content/types";
 
 /*
@@ -20,6 +21,8 @@ export function seoFor(view: string): Seo {
   if (a) return a.seo;
   const d = legalById(view);
   if (d) return d.seo;
+  const j = vacanteByView(view);
+  if (j) return j.seo;
   return PAGE_SEO[view] ?? PAGE_SEO.grupo;
 }
 
@@ -96,8 +99,70 @@ function breadcrumbs(items: { name: string; slug: string }[]) {
   };
 }
 
+const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Descripción de la vacante en HTML simple, como pide Google para JobPosting. */
+function vacanteHtml(v: Vacante) {
+  const lista = (items: string[]) => `<ul>${items.map((i) => `<li>${escHtml(i)}</li>`).join("")}</ul>`;
+  return [
+    `<p>${escHtml(v.resumen)}</p>`,
+    "<h3>Responsabilidades</h3>",
+    ...v.responsabilidades.flatMap((b) => [`<p><strong>${escHtml(b.title)}</strong></p>`, lista(b.items)]),
+    "<h3>Requisitos</h3>",
+    lista(v.requisitos),
+    "<h3>Deseable</h3>",
+    lista(v.deseable),
+    "<h3>Condiciones</h3>",
+    lista(v.datos.map((d) => `${d.label}: ${d.value}`)),
+  ].join("");
+}
+
+function jobPosting(v: Vacante) {
+  return {
+    "@type": "JobPosting",
+    title: v.titulo,
+    description: vacanteHtml(v),
+    url: abs(v.seo.slug),
+    datePosted: v.publicada,
+    validThrough: v.validaHasta,
+    employmentType: "CONTRACTOR",
+    jobLocationType: "TELECOMMUTE",
+    applicantLocationRequirements: { "@type": "Country", name: "MX" },
+    baseSalary: {
+      "@type": "MonetaryAmount",
+      currency: "MXN",
+      value: { "@type": "QuantitativeValue", minValue: v.honorarios.min, maxValue: v.honorarios.max, unitText: "MONTH" },
+    },
+    workHours: "45 horas semanales",
+    directApply: true,
+    identifier: { "@type": "PropertyValue", name: SITE.name, value: v.id },
+    hiringOrganization: { "@type": "Organization", "@id": ORG_ID, name: SITE.name, sameAs: SITE.url, logo: `${SITE.url}/logo.svg` },
+  };
+}
+
 export function jsonLdFor(view: string): Record<string, unknown> {
   const graph: unknown[] = [];
+  const vac = vacanteByView(view);
+  if (vac) {
+    graph.push(jobPosting(vac), breadcrumbs([{ name: "Aurhora Agency", slug: "/" }, { name: "Trabajo", slug: "/trabajo" }, { name: vac.titulo, slug: vac.seo.slug }]));
+    return { "@context": "https://schema.org", "@graph": graph };
+  }
+  if (view === "trabajo") {
+    graph.push(
+      {
+        "@type": "CollectionPage",
+        name: PAGE_SEO.trabajo.title,
+        url: abs("/trabajo"),
+        inLanguage: "es-MX",
+        publisher: { "@id": ORG_ID },
+        ...(vacantesActivas().length
+          ? { mainEntity: { "@type": "ItemList", itemListElement: vacantesActivas().map((v, i) => ({ "@type": "ListItem", position: i + 1, name: v.titulo, url: abs(v.seo.slug) })) } }
+          : {}),
+      },
+      breadcrumbs([{ name: "Aurhora Agency", slug: "/" }, { name: "Trabajo", slug: "/trabajo" }]),
+    );
+    return { "@context": "https://schema.org", "@graph": graph };
+  }
   const s = serviceById(view);
   if (s) {
     const u = unitById(s.unit);

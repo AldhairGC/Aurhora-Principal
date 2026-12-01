@@ -2,6 +2,7 @@ import { PAGE_SEO, UNITS } from "@/content/site";
 import { SERVICES } from "@/content/services";
 import { ARTICLES } from "@/content/articles";
 import { LEGAL_DOCS } from "@/content/legal";
+import { vacanteViewId, vacantesActivas } from "@/content/vacantes";
 
 /*
   Every page is a "view" id (grupo, facilities, aire-acondicionado…) with a real URL taken
@@ -14,6 +15,8 @@ const PAGES: [string, string][] = [
   ["nosotros", PAGE_SEO.nosotros.slug],
   ["recursos", PAGE_SEO.recursos.slug],
   ["galeria", PAGE_SEO.galeria.slug],
+  ["trabajo", PAGE_SEO.trabajo.slug],
+  ...vacantesActivas().map((v): [string, string] => [vacanteViewId(v), v.seo.slug]),
   ["contacto", PAGE_SEO.contacto.slug],
   ["mapa-del-sitio", PAGE_SEO["mapa-del-sitio"].slug],
   ...UNITS.map((u): [string, string] => [u.id, u.seo.slug]),

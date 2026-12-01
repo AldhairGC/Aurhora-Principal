@@ -106,6 +106,12 @@ export const PAGE_SEO: Record<string, Seo> = {
     slug: "/mapa-del-sitio",
     keywords: ["mapa del sitio Aurhora"],
   },
+  trabajo: {
+    title: "Trabaja con nosotros | Aurhora Agency",
+    description: "Vacantes en Aurhora Agency, una empresa de tecnología con tres unidades que crece con su gente. Conoce las posiciones abiertas y postúlate en línea.",
+    slug: "/trabajo",
+    keywords: ["trabaja con nosotros Aurhora", "vacantes Aurhora Agency", "empleo remoto México"],
+  },
   contacto: {
     title: "Contacto | Aurhora Agency",
     description: "Contacto de Aurhora: cuéntanos qué necesitas y sigue por WhatsApp con la especialidad adecuada. Lunes a viernes de 8:00 a 20:00 y sábados de 8:00 a 16:00.",

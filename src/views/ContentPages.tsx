@@ -11,6 +11,7 @@ import { ARTICLES, articleById } from "@/content/articles";
 import { LEGAL_DOCS } from "@/content/legal";
 import { serviceById } from "@/content/services";
 import { SITE, UNITS, unitById } from "@/content/site";
+import { vacantesActivas, vacanteViewId } from "@/content/vacantes";
 import type { Article, Block, DocSection, LegalDoc, UnitId } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -342,6 +343,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
 export function SitemapPage() {
   const groups: { title: string; links: [string, string][] }[] = [
     { title: "Aurhora Agency", links: [["grupo", "Inicio"], ["nosotros", "Nosotros"], ["recursos", "Recursos"], ["galeria", "Galería"], ["contacto", "Contacto"]] },
+    { title: "Trabajo", links: [["trabajo", "Trabaja con nosotros"], ...vacantesActivas().map((v): [string, string] => [vacanteViewId(v), v.titulo])] },
     ...UNITS.map((u) => ({
       title: u.full,
       links: [[u.id, `Todo ${u.full}`] as [string, string], ...u.services.map((id): [string, string] => [id, serviceById(id)!.name])],

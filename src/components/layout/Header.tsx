@@ -12,7 +12,7 @@ import { serviceById } from "@/content/services";
 import { articleById } from "@/content/articles";
 import { cn } from "@/lib/utils";
 
-const NIGHT_HERO = new Set(["grupo", "integra", "nosotros"]);
+const NIGHT_HERO = new Set(["grupo", "integra", "nosotros", "trabajo"]);
 
 export function ThemeToggle({ className, night }: { className?: string; night?: boolean }) {
   const { mode, setMode } = useTheme();
@@ -112,6 +112,7 @@ export function Header() {
           ))}
           <Link to="recursos" className={navCls(view === "recursos" || Boolean(articleById(view)), night)}>Recursos</Link>
           <Link to="galeria" className={navCls(view === "galeria", night)}>Galería</Link>
+          <Link to="trabajo" className={navCls(view === "trabajo" || view.startsWith("trabajo-"), night)}>Trabajo</Link>
         </nav>
 
         <div className="ml-auto flex items-center gap-2 lg:ml-4">
@@ -161,6 +162,7 @@ export function Header() {
                   <Link to="nosotros" className="rounded-[8px] px-3 py-3 font-display text-[17px] font-semibold tracking-tight hover:bg-sunken">Nosotros</Link>
                   <Link to="recursos" className="rounded-[8px] px-3 py-3 font-display text-[17px] font-semibold tracking-tight hover:bg-sunken">Recursos</Link>
                   <Link to="galeria" className="rounded-[8px] px-3 py-3 font-display text-[17px] font-semibold tracking-tight hover:bg-sunken">Galería</Link>
+                  <Link to="trabajo" className="rounded-[8px] px-3 py-3 font-display text-[17px] font-semibold tracking-tight hover:bg-sunken">Trabajo</Link>
                 </div>
                 <Link to="contacto" className="mt-2 flex min-h-[48px] items-center justify-center gap-2 rounded-[12px] bg-ink font-medium text-bg">
                   Hablemos <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -180,9 +182,9 @@ export function Header() {
 
 function navCls(active: boolean, night: boolean) {
   return cn(
-    "relative inline-flex h-10 items-center rounded-full px-3.5 text-[14px] transition",
+    "relative inline-flex h-10 items-center whitespace-nowrap rounded-full px-2.5 text-[14px] transition xl:px-3.5",
     night ? "text-on-night-mute hover:text-on-night" : "text-mute hover:text-ink",
     active && (night ? "text-on-night" : "text-ink"),
-    active && "after:absolute after:inset-x-3.5 after:-bottom-[13px] after:h-[2px] after:rounded-full after:bg-unit",
+    active && "after:absolute after:inset-x-2.5 xl:after:inset-x-3.5 after:-bottom-[13px] after:h-[2px] after:rounded-full after:bg-unit",
   );
 }

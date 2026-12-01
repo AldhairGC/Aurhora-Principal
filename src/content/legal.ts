@@ -11,6 +11,13 @@ import type { LegalDoc } from "./types";
 */
 
 const UPDATED = "23 de octubre de 2026";
+/*
+  PENDIENTE DE REVISIÓN LEGAL: el 30 de noviembre de 2026 se agregó al aviso de privacidad la sección
+  "candidatos" (postulaciones de empleo) y el proveedor de correo Resend. Ese texto aún no tiene el visto
+  bueno de asesoría legal que sí tiene el resto del documento. El plazo de conservación (12 meses) es una
+  propuesta que debe confirmar el abogado o contador.
+*/
+const UPDATED_PRIVACIDAD = "30 de noviembre de 2026";
 const DOMICILIO = "Park Plaza II, Calle 3, Zedec Santa Fe, Álvaro Obregón, C.P. 01376, Ciudad de México, México";
 const RAZON_SOCIAL = "Aurhora Agency, S.A. de C.V.";
 const LEGAL_EMAIL = "legal@aurhora.agency";
@@ -19,7 +26,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
   {
     id: "privacidad",
     title: "Aviso de privacidad",
-    updated: UPDATED,
+    updated: UPDATED_PRIVACIDAD,
     intro: "Este aviso explica qué datos personales recabamos, para qué los usamos y cómo puedes ejercer tus derechos, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares publicada en el Diario Oficial de la Federación el 20 de marzo de 2025 y la normativa que de ella deriva.",
     sections: [
       {
@@ -56,6 +63,18 @@ export const LEGAL_DOCS: LegalDoc[] = [
         ],
       },
       {
+        id: "candidatos",
+        title: "Postulaciones de empleo",
+        blocks: [
+          { p: "Si te postulas a una vacante desde la sección Trabajo del sitio, tratamos los datos de tu postulación solo para evaluarla y, si avanzas, para contactarte y coordinar las siguientes etapas del proceso de selección." },
+          { h3: "Datos que recabamos" },
+          { list: ["Nombre, correo, teléfono o WhatsApp, y alcaldía o municipio donde vives", "Tus respuestas del formulario: nivel de Excel, años de experiencia administrativa, disponibilidad para trabajar los sábados, conformidad con el esquema de honorarios y por qué te interesa la vacante", "Enlace de tu perfil de LinkedIn, si decides compartirlo", "Tu CV y los datos que contenga"] },
+          { callout: "No te pedimos género, edad, estado civil ni fotografía, y no los usamos para evaluar tu postulación. Si tu CV incluye esos datos, no se toman en cuenta." },
+          { h3: "Cómo los usamos y por cuánto tiempo" },
+          { p: "Tu postulación la revisa únicamente el equipo de Aurhora que participa en la selección. No la compartimos con terceros para sus propios fines. Conservamos tu postulación mientras dure el proceso de selección y hasta 12 meses después de cerrada la vacante, salvo que pidas antes que la eliminemos. Puedes pedirlo, y ejercer tus demás derechos, escribiendo a " + LEGAL_EMAIL + "." },
+        ],
+      },
+      {
         id: "encargados",
         title: "Proveedores que tratan datos por nuestra cuenta",
         blocks: [
@@ -67,6 +86,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
             ["Meta Platforms (Ads)", "Medición de campañas, solo con tu consentimiento"],
             ["Zoho (CRM)", "Seguimiento de solicitudes, cotizaciones y clientes"],
             ["Google (Gmail)", "Correo electrónico"],
+            ["Resend", "Envío de los correos de postulaciones de empleo y su confirmación"],
             ["Vercel", "Hospedaje y operación del sitio web"],
           ] },
           { h3: "Transferencias" },
